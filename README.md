@@ -107,7 +107,7 @@ Weather_App/
 **Manishaa Gurunathan**
 
 - GitHub: [@Manishaa2408](https://github.com/Manishaa2408)
-- LinkedIn: [Manishaa Gurunathan](https://www.linkedin.com/in/manishaa-gurunathan-6000792a2/)
+- LinkedIn: [Manishaa Gurunathan](https://www.linkedin.com/in/manishaa-gurunathan/)
 
 ---
 
