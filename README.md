@@ -45,13 +45,9 @@ No frameworks or build tools are required — the app runs as plain static files
    cd Weather_App
    ```
 
-2. Add your OpenWeatherMap API key in `script.js`:
+2. No key is stored in the code. The first time you search, the app asks for your own free OpenWeatherMap API key and stores it only in your browser's `localStorage`.
 
-   ```js
-   const api_key = "YOUR_API_KEY";
-   ```
-
-   > ⚠️ **Note:** This is a front-end-only project, so any key placed in `script.js` is visible to anyone who views the page source. Use a free-tier key, and consider routing requests through a small backend or serverless function if you deploy the app publicly.
+   > ⚠️ **Note:** Never commit an API key to this repository. Each visitor uses their own key; if a key is rejected, the app clears it and asks again on the next search.
 
 3. Open `index.html` in your browser, or serve the folder with a local server:
 
@@ -99,7 +95,8 @@ Weather_App/
 - [ ] "Use my location" support with the Geolocation API
 - [ ] Hourly and 5-day forecasts
 - [ ] °C / °F unit toggle
-- [ ] Move the API key behind a backend proxy
+- [x] Keep API keys out of the code (bring your own key, stored in the browser)
+- [ ] Optional: move requests behind a backend proxy for a no-key public demo
 - [ ] Icons for more conditions, such as thunderstorms and drizzle
 
 ## 👩‍💻 Author
