@@ -9,13 +9,32 @@ const location_not_found = document.querySelector('.loc-not-found')
 const weather_body = document.querySelector('.main-weather')
 
 
+function getApiKey() {
+  let apiKey = localStorage.getItem('openWeatherApiKey');
+  if (!apiKey) {
+    apiKey = window.prompt('Enter your free OpenWeatherMap API key (stored only in your browser):');
+    if (apiKey) {
+      apiKey = apiKey.trim();
+      localStorage.setItem('openWeatherApiKey', apiKey);
+    }
+  }
+  return apiKey;
+}
+
 async function checkWeather(city){
-  const api_key = "a06ef8a6bf77a9374b77f630f2c6c7e9"
-  const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${api_key}`;
+  const api_key = getApiKey();
+  if (!api_key) return;
+  const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${api_key}`;
 
   const weather_data = await fetch(`${url}`).then(response => response.json());
 
-  if(weather_data.cod === `404`){
+  if (weather_data.cod === 401 || weather_data.cod === `401`) {
+    localStorage.removeItem('openWeatherApiKey');
+    window.alert('That API key was not accepted. Please search again and enter a valid OpenWeatherMap key.');
+    return;
+  }
+
+  if(weather_data.cod === `404` || weather_data.cod === 404){
     location_not_found.style.display= "flex";
     weather_body.style.display = "none";
     console.log("error");
